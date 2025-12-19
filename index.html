@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FakeNews Detector — Home</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div class="hero-top">
+          <h1 class="logo">Fake news detector with deep learning</h1>
+          <div class="hero-actions">
+            <button id="themeToggle" class="btn secondary" title="Toggle theme">Toggle Theme</button>
+          </div>
+        </div>
+        <p class="tag">Paste an article or headline and get a quick check — Real or Fake.</p>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-target="tab-home">Home</button>
+        <button class="tab" data-target="tab-history">History</button>
+        <button class="tab" data-target="tab-trending">Trending</button>
+        <button class="tab" data-target="tab-media">World Media</button>
+      </nav>
+
+      <section id="tab-home" class="tab-panel active">
+        <section class="card">
+          <label for="newsInput" class="label">Paste news text</label>
+          <textarea id="newsInput" placeholder="Paste the news article or headline here..." rows="8"></textarea>
+
+          <div class="controls">
+            <button id="checkBtn" class="btn">Check authenticity of News</button>
+            <button id="sampleBtn" class="btn secondary">Try sample</button>
+          </div>
+
+          <p class="hint">Tip: This detector backed by deep learning model . </p>
+        </section>
+
+        <section class="card contacts" id="contacts">
+          <h3>Contact</h3>
+          <div class="contacts-body">
+            <p><strong>Mohit Rao</strong></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/mohitrao2022" target="_blank" rel="noopener">linkedin.com/in/mohitrao2022</a></p>
+            <p>GitHub: <a href="https://www.github.com/Halog3" target="_blank" rel="noopener">github.com/Halog3</a></p>
+            <p>Email: <a href="mailto:mohitrao333034@gmail.com">mohitrao333034@gmail.com</a></p>
+            <p class="small">This website will be hosted by github pages.</p>
+          </div>
+        </section>
+      </section>
+
+      <section id="tab-history" class="tab-panel">
+        <section class="card">
+          <h3>History</h3>
+          <div id="historyList" class="history-list">
+            <!-- history items inserted here -->
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px;">
+            <button id="clearHistory" class="btn secondary">Clear history</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="tab-trending" class="tab-panel">
+        <section class="card">
+          <h3>Trending News</h3>
+          <div class="trending-tabs">
+            <button class="subtab active" data-sub="trending-real">Real</button>
+            <button class="subtab" data-sub="trending-fake">Fake</button>
+          </div>
+          <div id="trending-real" class="trending-list active">
+            <!-- real trending items -->
+          </div>
+          <div id="trending-fake" class="trending-list">
+            <!-- fake trending items -->
+          </div>
+        </section>
+      </section>
+
+      <section id="tab-media" class="tab-panel">
+        <section class="card">
+          <h3>World media — quick links</h3>
+          <ul class="media-list">
+            <li><a href="https://www.bbc.com" target="_blank" rel="noopener">BBC</a></li>
+            <li><a href="https://www.cnn.com" target="_blank" rel="noopener">CNN</a></li>
+            <li><a href="https://www.reuters.com" target="_blank" rel="noopener">Reuters</a></li>
+            <li><a href="https://www.nytimes.com" target="_blank" rel="noopener">New York Times</a></li>
+            <li><a href="https://www.theguardian.com" target="_blank" rel="noopener">The Guardian</a></li>
+            <li><a href="https://www.aljazeera.com" target="_blank" rel="noopener">Al Jazeera</a></li>
+            <li><a href="https://www.foxnews.com" target="_blank" rel="noopener">Fox News</a></li>
+          </ul>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <p>Developed by Mohit Rao — <a href="https://www.github.com/Halog3" target="_blank" rel="noopener">@Halog3</a></p>
+      </footer>
+    </main>
+
+    <!-- Modal -->
+    <div id="resultModal" class="modal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <button class="modal-close" id="closeModal" aria-label="Close">✕</button>
+        <h2 id="resultTitle" class="result-title">Result</h2>
+        <div id="resultBody" class="result-body"></div>
+        <div class="modal-actions">
+          <button id="okBtn" class="btn">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
